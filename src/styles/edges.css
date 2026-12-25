@@ -1,0 +1,30 @@
+.edge {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  top: -1px;
+  width: 100%;
+  height: clamp(56px, 7.5vw, 110px);
+  pointer-events: none;
+}
+.edge.up {
+  top: auto;
+  bottom: -1px;
+}
+#asks,
+#private,
+#get,
+#price,
+#faq,
+#end,
+#try {
+  position: relative;
+}
+#asks > .wrap,
+#get > .wrap,
+#price > .wrap,
+#faq > .wrap,
+#end > *:not(canvas) {
+  position: relative;
+  z-index: 1;
+}

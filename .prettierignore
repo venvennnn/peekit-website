@@ -1,0 +1,9 @@
+dist
+.astro
+node_modules
+design
+peekit-website-prompt.md
+package-lock.json
+playwright-report
+test-results
+dist-download-states

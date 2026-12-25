@@ -1,0 +1,36 @@
+---
+import { downloadState, type DownloadKind } from "../config";
+
+interface Props {
+  kind: DownloadKind;
+  variant?: string;
+  plain?: boolean;
+  dock?: boolean;
+  far?: boolean;
+}
+
+const {
+  kind,
+  variant = "",
+  plain = false,
+  dock = false,
+  far = false,
+} = Astro.props;
+const state = downloadState(kind);
+const href = state.ready ? state.href : "#get";
+const icon = kind === "play" ? "phi" : "lapi";
+const label = dock ? state.shortLabel : state.label;
+---
+
+{plain ? (
+  <a data-dl={kind} data-plain href={href}>
+    Also for Mac
+  </a>
+) : (
+  <a class:list={["btn", variant, far && "far"]} data-dl={kind} href={href}>
+    <svg class="i" aria-hidden="true">
+      <use href={`#${icon}`} />
+    </svg>
+    <span>{label}</span>
+  </a>
+)}

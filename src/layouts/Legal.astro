@@ -1,0 +1,33 @@
+---
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  heading: string;
+  lead: string;
+  draft?: boolean;
+}
+
+const { title, description, path, heading, lead, draft = false } = Astro.props;
+---
+
+<Base title={title} description={description} path={path} legal>
+  <a class="skip" href="#content">
+    Skip to content
+  </a>
+  <header>
+    <div class="w">
+      <a href="/">Peekit</a>
+      <h1>{heading}</h1>
+      <p>{lead}</p>
+    </div>
+  </header>
+  <main id="content">
+    <div class="w">
+      {draft && <p class="draft">Draft for review</p>}
+      <slot />
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,116 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { resolvedSite } from "../config";
+
+const current = resolvedSite();
+const email = current.email.includes("@") ? current.email : current.email;
+---
+
+<Legal
+  title="Privacy policy – Peekit"
+  description="What Peekit does with your videos, photos and information."
+  path="/privacy"
+  heading="Privacy policy"
+  lead="Your videos and photos stay on your device. Here is exactly what that means."
+>
+  <p>
+    This policy covers the Peekit app for Android, Windows and Mac, and this
+    website. Peekit is made by {current.developer} (“we”). Last updated:
+    {current.updated}.
+  </p>
+  <h2>What Peekit reads</h2>
+  <p>
+    With your permission, Peekit reads the videos, screen recordings, photos and
+    screenshots on your device. It turns speech and visible text into a search
+    index, so you can find a moment by typing a word.
+  </p>
+  <p>
+    All of that happens on your device. We don’t receive your files,
+    transcripts, on-screen text, file names or searches.
+  </p>
+  <h2>What stays on your device</h2>
+  <ul>
+    <li>The search index, with the words Peekit heard and read</li>
+    <li>Small preview pictures and sound levels</li>
+    <li>Recent searches, saved links and your settings</li>
+    <li>
+      Copies of files you share to Peekit on Android, until you delete them
+    </li>
+  </ul>
+  <p>
+    This is stored in the app’s private storage. Peekit never changes or deletes
+    your original files.
+  </p>
+  <h2>When Peekit goes online</h2>
+  <ul>
+    <li>
+      <b>Buying on Android.</b> Google Play handles the payment. We see order
+      details, such as the order number and status, but never your card details.
+    </li>
+    <li>
+      <b>Buying on a computer.</b> {current.paymentProvider} handles the payment
+      and may share your email address and order details with us, so we can help
+      with your purchase.
+    </li>
+    <li>
+      <b>Unlocking on a computer.</b> Peekit sends your licence key and a device
+      label to {current.paymentProvider} when you unlock it or release a
+      computer.
+    </li>
+  </ul>
+  <p>
+    [CHECK BEFORE LAUNCH: some building blocks, such as Google’s text
+    recognition, may send technical diagnostics. List anything the finished app
+    really sends here, or delete this line.]
+  </p>
+  <h2>What we don’t do</h2>
+  <p>
+    Peekit has no account and no ads. We don’t track you, and we don’t sell
+    information about you.
+  </p>
+  <h2>Sharing</h2>
+  <p>
+    If you share a clip from Peekit, it goes to the app or person you choose.
+    Their own privacy policy then applies.
+  </p>
+  <h2>Keeping and deleting</h2>
+  <p>
+    The index stays until you delete it. Use “Clear search index” in Settings at
+    any time, or uninstall the app. On a computer, use “Remove all Peekit data”
+    in Settings before uninstalling. Your original videos and photos aren’t
+    touched.
+  </p>
+  <p>
+    We keep purchase records and support emails for as long as we need them for
+    support, tax and legal reasons. Write to us to ask for a copy or for
+    deletion.
+  </p>
+  <h2>This website</h2>
+  <p>
+    This website has no tracking and sets no cookies of its own. Our hosting
+    provider, [HOSTING PROVIDER], may keep standard logs, such as IP addresses,
+    to keep the site running safely. The search on the home page only looks
+    through samples, and what you type there isn’t sent anywhere.
+  </p>
+  <h2>Security</h2>
+  <p>
+    Your index is protected by your device’s own security, so keep a screen lock
+    on. Purchases travel over encrypted connections.
+  </p>
+  <h2>Children</h2>
+  <p>
+    Peekit isn’t aimed at children, and we don’t knowingly collect their
+    information.
+  </p>
+  <h2>Changes and contact</h2>
+  <p>
+    If this policy changes, we’ll update this page and its date. Questions?
+    Write to{" "}
+    {current.email.includes("@") ? (
+      <a href={`mailto:${email}`}>{email}</a>
+    ) : (
+      email
+    )}
+    .
+  </p>
+</Legal>

@@ -1,0 +1,48 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { resolvedSite } from "../config";
+
+const current = resolvedSite();
+---
+
+<Legal
+  title="Terms – Peekit"
+  description="The licence for Peekit, including the free tier and the one-time unlock."
+  path="/terms"
+  heading="Terms"
+  lead="Plain rules for using Peekit on Android, Windows and Mac."
+  draft
+>
+  <p>
+    These terms cover the Peekit app and this website. Peekit is made by
+    {current.developer}. Last updated: {current.updated}.
+  </p>
+  <h2>The licence</h2>
+  <p>
+    Peekit is licensed, not sold. You may install it on devices you own or
+    control, for your own videos, photos, screenshots and screen recordings.
+  </p>
+  <h2>What is free</h2>
+  <p>
+    Every photo and screenshot is free. So are your 20 latest videos, and every
+    feature. You can keep using that free tier for as long as you like.
+  </p>
+  <h2>The one-time unlock</h2>
+  <p>
+    One payment of {current.price} unlocks every video you have, however old.
+    There is no subscription. Android and computer versions are unlocked
+    separately.
+  </p>
+  <h2>Your files</h2>
+  <p>
+    Peekit never changes or deletes your original videos and photos. The search
+    index stays on your device. You can clear it in Settings.
+  </p>
+  <h2>What you may not do</h2>
+  <p>
+    Do not copy, resell or reverse engineer Peekit, except where the law allows
+    it. Do not use it to break the law.
+  </p>
+  <h2>Contact</h2>
+  <p>Questions about these terms: {current.email}.</p>
+</Legal>

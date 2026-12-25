@@ -1,0 +1,91 @@
+.blip {
+  overflow: visible;
+  transform-origin: 50% 100%;
+}
+.blip * {
+  transform-box: fill-box;
+}
+.blip .lids {
+  transform-origin: 50% 60%;
+}
+.blip g[class^="e-"],
+.blip g[class^="m-"],
+.blip .z {
+  opacity: 0;
+  transition: opacity 0.09s;
+}
+.blip[data-mood="idle"] .e-open,
+.blip[data-mood="look"] .e-open,
+.blip[data-mood="lost"] .e-open,
+.blip[data-mood="happy"] .e-happy,
+.blip[data-mood="sleep"] .e-shut,
+.blip[data-mood="listen"] .e-shut {
+  opacity: 1;
+}
+.blip[data-mood="idle"] .m-smile,
+.blip[data-mood="look"] .m-smile,
+.blip[data-mood="happy"] .m-grin,
+.blip[data-mood="sleep"] .m-o,
+.blip[data-mood="lost"] .m-flat,
+.blip[data-mood="listen"] .m-smile {
+  opacity: 1;
+}
+.blip[data-mood="sleep"] .z {
+  opacity: 1;
+}
+mark {
+  background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 0 / 100%
+    100%;
+  color: var(--ink);
+  border-radius: 5px;
+  padding: 0 3px;
+  margin: 0 -1px;
+  animation: swipe 0.42s 0.16s cubic-bezier(0.3, 0.8, 0.3, 1) backwards;
+}
+@keyframes swipe {
+  from {
+    background-size: 0 100%;
+  }
+}
+@keyframes blink {
+  0%,
+  95%,
+  100% {
+    transform: none;
+  }
+  97.5% {
+    transform: scaleY(0.1);
+  }
+}
+.talk1 .w1 .mouth,
+.talk2 .w2 .mouth,
+.talk3 .w3 .mouth,
+.talk4 .w4 .mouth {
+  animation: talk 0.34s infinite alternate;
+}
+@keyframes talk {
+  0% {
+    transform: scaleY(0.35);
+  }
+  45% {
+    transform: scaleY(1.35);
+  }
+  70% {
+    transform: scale(0.8, 0.7);
+  }
+  100% {
+    transform: scaleY(1.15);
+  }
+}
+.scan {
+  position: absolute !important;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 5px;
+  inset: auto;
+  width: 100%;
+  background: var(--yellow);
+  pointer-events: none;
+}
