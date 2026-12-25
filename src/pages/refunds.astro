@@ -1,0 +1,34 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { resolvedSite } from "../config";
+
+const current = resolvedSite();
+---
+
+<Legal
+  title="Refunds – Peekit"
+  description="How refunds work for Peekit on Google Play and on a computer."
+  path="/refunds"
+  heading="Refunds"
+  lead="Where you bought Peekit decides how a refund works."
+  draft
+>
+  <p>Last updated: {current.updated}.</p>
+  <h2>Google Play</h2>
+  <p>
+    Purchases on Android go through Google Play. Refunds follow Google’s
+    process. Start from your Google Play order history, or from Google’s refund
+    help.
+  </p>
+  <h2>Windows and Mac</h2>
+  <p>
+    Computer purchases go through {current.paymentProvider}. You can ask for a
+    refund within [REFUND PERIOD] of the payment. Write to {current.email} with
+    the email address and order details from your receipt.
+  </p>
+  <h2>The free tier</h2>
+  <p>
+    The free tier needs no payment, so there is nothing to refund. Every photo
+    and screenshot stays free, along with your 20 latest videos.
+  </p>
+</Legal>

@@ -1,0 +1,48 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { resolvedSite } from "../config";
+
+const current = resolvedSite();
+---
+
+<Legal
+  title="Support – Peekit"
+  description="How to get help with Peekit for videos and photos."
+  path="/support"
+  heading="Support"
+  lead="Write to us if something is stuck. These answers cover the usual questions."
+  draft
+>
+  <p>
+    Email:{" "}
+    {current.email.includes("@") ? (
+      <a href={`mailto:${current.email}`}>{current.email}</a>
+    ) : (
+      current.email
+    )}
+  </p>
+  <h2>Do my videos and photos leave my device?</h2>
+  <p>
+    No. Peekit listens and reads on your device. There is no account, no ads and
+    no tracking. Computer versions go online only to check a licence key when it
+    is unlocked or moved.
+  </p>
+  <h2>What is free?</h2>
+  <p>
+    Every photo and screenshot, your 20 latest videos, and every feature. One
+    payment unlocks every video. Android and computer versions are unlocked
+    separately.
+  </p>
+  <h2>Which languages does it understand?</h2>
+  <p>
+    English and Hindi first, including people who mix the two. Tamil speech is
+    experimental.
+  </p>
+  <h2>Can I search for things, like “dog on a beach”?</h2>
+  <p>
+    Not yet. Peekit finds words that were spoken, and text you can see in a
+    video, photo or screenshot.
+  </p>
+  <h2>Is there an iPhone version?</h2>
+  <p>Not yet. Peekit is coming to Android, Windows and Mac first.</p>
+</Legal>

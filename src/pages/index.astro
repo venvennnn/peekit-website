@@ -1,0 +1,470 @@
+---
+import Base from "../layouts/Base.astro";
+import Character from "../components/Character.astro";
+import DownloadButton from "../components/DownloadButton.astro";
+import Mark from "../components/Mark.astro";
+import WaveEdge from "../components/WaveEdge.astro";
+import { resolvedSite } from "../config";
+import desktop from "../assets/desktop-screen.webp";
+import phone from "../assets/phone-screen.webp";
+
+const current = resolvedSite();
+const samples = [
+  ["call", "Flat viewing call"],
+  ["pasta", "Pasta basics"],
+  ["reel", "Renting checklist"],
+  ["standup", "Standup recording"],
+  ["lease", "Photo of the lease"],
+  ["paint", "A painting video"],
+  ["router", "Router setup"],
+  ["bank", "Bank app walkthrough"],
+];
+---
+
+<Base
+  title="Peekit – search inside your videos and photos"
+  description="Type a word that was said or shown. Peekit finds the photo, or opens the video at that exact second. Everything stays on your device."
+  path="/"
+>
+  <a class="skip" href="#ride">
+    Skip to how it works
+  </a>
+  <header id="top">
+    <div class="wrap">
+      <nav aria-label="Main">
+        <a class="mark" href="#top">
+          <Mark />
+          Peekit
+        </a>
+        <a href="#try">Try it</a>
+        <a href="#ride">How it works</a>
+        <a href="#private">Privacy</a>
+        <a href="#price">Price</a>
+        <a class="btn y" href="#get">
+          Get Peekit
+        </a>
+      </nav>
+      <h1>
+        <span class="hw">Search</span> <span class="hw">inside</span>{" "}
+        <span class="hw">videos</span> <span class="hw">and</span>{" "}
+        <span class="hw">photos</span>
+      </h1>
+      <p class="sub">
+        Type a word that was said or shown. Peekit finds the photo, or opens the
+        video at that exact second.
+      </p>
+      <div id="duo">
+        <div id="sit" aria-hidden="true">
+          <div>
+            <Character />
+          </div>
+        </div>
+        <div id="fist" aria-hidden="true">
+          <i></i>
+          <i></i>
+        </div>
+        <DownloadButton kind="windows" variant="y" />
+        <DownloadButton kind="play" variant="o" />
+      </div>
+      <p class="note">
+        Free for every photo and your 20 latest videos.
+        <DownloadButton kind="mac" plain />
+      </p>
+    </div>
+    <div id="stage" aria-hidden="true">
+      <div id="lap">
+        <div class="scr">
+          <div id="mbar">
+            <i>
+              <Character />
+            </i>
+            <b></b>
+          </div>
+          <div id="mwall"></div>
+        </div>
+      </div>
+      <div id="mob">
+        <div class="scr">
+          <div id="mpic"></div>
+          <div id="mwave">
+            <canvas></canvas>
+            <div id="mpip">
+              <Character />
+            </div>
+          </div>
+          <div id="mtime">00:00</div>
+          <div id="mline"></div>
+        </div>
+      </div>
+    </div>
+    <button id="halt" aria-label="Pause the animation">
+      <svg class="i">
+        <use href="#pa"></use>
+      </svg>
+    </button>
+  </header>
+  <main>
+    <section id="try" aria-labelledby="h-try">
+      <WaveEdge color="#1F4BFF" />
+      <div class="wrap">
+        <h2 id="h-try">Go on, try it</h2>
+        <div id="ask">
+          <div id="peek" aria-hidden="true">
+            <div>
+              <Character />
+            </div>
+          </div>
+          <div id="grip" aria-hidden="true">
+            <i></i>
+            <i></i>
+          </div>
+          <label for="q">
+            <svg class="i" aria-hidden="true">
+              <use href="#find"></use>
+            </svg>
+            <input
+              id="q"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="search"
+              placeholder="Try “deposit”"
+              aria-label="Try a search in eight sample files"
+            />
+            <button id="wipe" aria-label="Clear" hidden>
+              <svg class="i">
+                <use href="#x"></use>
+              </svg>
+            </button>
+          </label>
+          <div id="tries">
+            <button type="button">deposit</button>
+            <button type="button">lease</button>
+            <button type="button">password</button>
+            <button type="button">basil</button>
+          </div>
+        </div>
+      </div>
+      <div id="wall"></div>
+      <div class="noscript-samples wrap">
+        {samples.map(([id, name]) => (
+          <figure>
+            <img src={`/art/${id}.svg`} alt="" width="320" height="180" />
+            <figcaption>{name}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p id="miss">Not in these eight samples. Try “deposit”.</p>
+      <div id="land" hidden>
+        <canvas></canvas>
+        <div class="pip">
+          <Character />
+        </div>
+        <p></p>
+      </div>
+      <div id="say" role="status"></div>
+      <WaveEdge color="#081335" up />
+    </section>
+
+    <section id="ride" aria-labelledby="h-ride">
+      <div id="pin">
+        <div class="wrap">
+          <h2 id="h-ride">Every word gets its own second</h2>
+        </div>
+        <div class="wrap" id="mid2">
+          <div id="screen" aria-hidden="true">
+            <div class="g">
+              <img src="/art/call.svg" alt="" width="320" height="180" />
+            </div>
+            <div class="v"></div>
+          </div>
+          <div id="lyr"></div>
+        </div>
+        <div id="tape" aria-hidden="true">
+          <canvas></canvas>
+          <div id="rider">
+            <Character />
+          </div>
+          <div id="clk"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="asks">
+      <WaveEdge color="#081335" />
+      <div class="wrap">
+        <h2>
+          It’s in there somewhere.
+          <br />
+          You just can’t find it.
+        </h2>
+        <div class="two">
+          <ol></ol>
+          <div id="deck" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="private">
+      <WaveEdge color="#fff" />
+      <svg
+        id="plane"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M22 12c0-1-.8-1.600-2-1.600h-5L9.500 2.500H7.300l2.600 7.900H5.200L3.400 8H1.800l1 4-1 4h1.600l1.800-2.400h4.700l-2.600 7.900h2.200l5.500-7.900h5c1.200 0 2-.6 2-1.600z"></path>
+      </svg>
+      <div class="wrap two">
+        <div>
+          <h2>
+            Go offline.
+            <br />
+            It still finds it.
+          </h2>
+          <p id="lit">
+            Peekit listens and reads on your own phone or computer. Your videos
+            and photos are never uploaded, because there’s nowhere to upload
+            them to. No account, no ads and no tracking.
+          </p>
+        </div>
+        <div>
+          <button id="fly" role="switch" aria-checked="false">
+            <span>
+              Airplane mode<small>Turn it on and see what changes</small>
+            </span>
+            <i>
+              <b></b>
+            </i>
+          </button>
+          <div id="found">
+            <img alt="" width="150" height="89" src="/art/router.svg" />
+            <div aria-live="polite">
+              The <mark>password</mark> is on the sticker at the bottom.
+              <small>Found at 00:52. Online.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="get">
+      <WaveEdge color="#8FE0C0" />
+      <div class="wrap">
+        <h2>On your phone and your computer</h2>
+        <div id="pair">
+          <div class="d">
+            <img
+              src={desktop.src}
+              width="1200"
+              height="750"
+              loading="lazy"
+              alt="Peekit on a computer, showing eight matches for the word deposit across five files"
+            />
+          </div>
+          <div class="m">
+            <img
+              src={phone.src}
+              width="560"
+              height="1212"
+              loading="lazy"
+              alt="Peekit on a phone, playing a video from the moment the word deposit is said"
+            />
+          </div>
+        </div>
+        <div id="ways">
+          <div>
+            <h3>Android</h3>
+            <p>
+              Finds the videos, photos, screenshots and screen recordings
+              already on your phone. Someone sends you a clip or a picture?
+              Share it to Peekit and it becomes searchable too.
+            </p>
+            <div class="get">
+              <DownloadButton kind="play" />
+              <!-- Official Google Play badge goes here once the app is live. Keep the plain button until then. Do not draw or imitate Google’s badge. -->
+              <div class="play-badge-slot" hidden></div>
+            </div>
+          </div>
+          <div>
+            <h3>Windows and Mac</h3>
+            <p>
+              Pick your folders once. Then press <kbd>Ctrl + Shift + Space</kbd>{" "}
+              on Windows or <kbd>⌘ + Shift + Space</kbd> on Mac, over any app,
+              and type.
+            </p>
+            <div class="get">
+              <DownloadButton kind="windows" />
+              <DownloadButton kind="mac" variant="w" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="price">
+      <WaveEdge color="#fff" />
+      <div class="wrap">
+        <h2>
+          Every photo is free.
+          <br />
+          So are your 20 latest videos.
+        </h2>
+        <div id="roll" aria-hidden="true"></div>
+        <div id="rec">
+          <button class="btn" type="button">
+            Record a new video
+          </button>
+          <span role="status">
+            The newest 20 stay searchable. Older ones wait, locked.
+          </span>
+        </div>
+        <div id="plans">
+          <div>
+            <h3>Free</h3>
+            <p>
+              All your photos and screenshots, your 20 latest videos, and every
+              feature. For as long as you like.
+            </p>
+          </div>
+          <div>
+            <h3 data-price>{current.price} once</h3>
+            <p>
+              One payment unlocks every video you have, however old. No
+              subscription. Android and computer versions are unlocked
+              separately.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <WaveEdge color="#FFD23F" />
+      <div class="wrap two">
+        <h2>Good questions</h2>
+        <div>
+          <details>
+            <summary>
+              Do my videos and photos leave my device?
+              <svg class="i" aria-hidden="true">
+                <use href="#plus"></use>
+              </svg>
+            </summary>
+            <p>
+              No. Peekit does all its listening and reading on your device. On
+              Android, payment goes through Google Play. On a computer, Peekit
+              goes online only to check your licence key when you unlock it or
+              move it to another computer.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Which languages does it understand?
+              <svg class="i" aria-hidden="true">
+                <use href="#plus"></use>
+              </svg>
+            </summary>
+            <p>
+              English and Hindi first, including people who mix the two. Tamil
+              speech is experimental.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Will it drain my battery?
+              <svg class="i" aria-hidden="true">
+                <use href="#plus"></use>
+              </svg>
+            </summary>
+            <p>
+              New videos and photos are read while your device is charging,
+              unless you tap “Process now”. Searching afterwards is light work.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Can I search for things, like “dog on a beach”?
+              <svg class="i" aria-hidden="true">
+                <use href="#plus"></use>
+              </svg>
+            </summary>
+            <p>
+              Not yet. Peekit finds words that were spoken, and text you can see
+              in a video, photo or screenshot.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Does it change my files?
+              <svg class="i" aria-hidden="true">
+                <use href="#plus"></use>
+              </svg>
+            </summary>
+            <p>
+              Never. It keeps its own notes about what was said and shown. You
+              can delete those notes in Settings and your videos and photos stay
+              as they were.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Is there an iPhone version?
+              <svg class="i" aria-hidden="true">
+                <use href="#plus"></use>
+              </svg>
+            </summary>
+            <p>Not yet. Peekit is coming to Android, Windows and Mac first.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <section id="end">
+    <WaveEdge color="#fff" />
+    <div class="wrap">
+      <h2>Find it in your videos and photos</h2>
+      <div class="get">
+        <DownloadButton kind="windows" variant="y" />
+        <DownloadButton kind="play" variant="o" />
+      </div>
+    </div>
+    <div id="big" aria-hidden="true">
+      <div>
+        <Character mood="happy" />
+      </div>
+    </div>
+  </section>
+  <div id="dock" aria-label="Download">
+    <i aria-hidden="true">
+      <Character />
+    </i>
+    <span>Peekit</span>
+    <DownloadButton kind="windows" variant="y" dock far />
+    <DownloadButton kind="play" variant="o" dock />
+  </div>
+  <div id="note" role="status"></div>
+  <footer>
+    <div class="wrap">
+      <span>
+        Peekit. The videos and photos shown here are illustrated samples.
+      </span>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/refunds">Refunds</a>
+      <a href="/support">Support</a>
+      <a
+        data-mail
+        href={
+          current.email.includes("@") ? `mailto:${current.email}` : "/support"
+        }
+      >
+        {current.email.includes("@") ? "Contact" : `Contact: ${current.email}`}
+      </a>
+    </div>
+  </footer>
+  <script>
+    import "../scripts/site.ts";
+  </script>
+</Base>

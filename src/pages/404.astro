@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import Character from "../components/Character.astro";
+---
+
+<Base
+  title="Page not found – Peekit"
+  description="That page is not here. Search inside your videos and photos with Peekit."
+  path="/404"
+>
+  <main class="lost-page">
+    <div>
+      <Character mood="lost" />
+      <h1>This page isn’t here</h1>
+      <p>The character looked, and came back empty-handed.</p>
+      <a class="btn y" href="/">
+        Back to Peekit
+      </a>
+    </div>
+  </main>
+</Base>

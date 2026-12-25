@@ -1,0 +1,9 @@
+---
+interface Props {
+  color: string;
+  up?: boolean;
+}
+const { color, up = false } = Astro.props;
+---
+
+<canvas class:list={["edge", up && "up"]} data-c={color}></canvas>

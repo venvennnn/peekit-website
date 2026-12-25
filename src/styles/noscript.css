@@ -1,0 +1,94 @@
+html.no-js #wall,
+html:not(.js) #wall {
+  position: static;
+  height: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  padding: 24px;
+}
+html.no-js .shot,
+html:not(.js) .shot {
+  position: static;
+  transform: none !important;
+  width: auto !important;
+}
+html.no-js #dock,
+html:not(.js) #dock {
+  visibility: visible;
+  transform: none;
+}
+html.no-js #sit,
+html.no-js #fist,
+html.no-js #peek,
+html.no-js #grip,
+html:not(.js) #sit,
+html:not(.js) #fist,
+html:not(.js) #peek,
+html:not(.js) #grip {
+  display: none;
+}
+html.no-js #stage,
+html:not(.js) #stage {
+  position: relative;
+  left: auto;
+  top: auto;
+  margin: 32px auto 0;
+  transform: none;
+  width: min(1180px, 100%);
+  height: auto;
+}
+html.no-js #lap,
+html.no-js #mob,
+html:not(.js) #lap,
+html:not(.js) #mob {
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  transform: none !important;
+}
+html.no-js #top,
+html:not(.js) #top {
+  height: auto;
+  max-height: none;
+  padding-bottom: 32px;
+}
+html.no-js #try,
+html:not(.js) #try {
+  height: auto;
+  padding-bottom: 48px;
+}
+html.no-js #ride,
+html:not(.js) #ride {
+  height: auto;
+}
+html.no-js #pin,
+html:not(.js) #pin {
+  position: static;
+  height: auto;
+}
+.noscript-samples {
+  display: none;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  padding: 24px 0 0;
+}
+html.no-js .noscript-samples,
+html:not(.js) .noscript-samples {
+  display: grid;
+}
+.noscript-samples figure {
+  margin: 0;
+}
+.noscript-samples img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  display: block;
+}
+.noscript-samples figcaption {
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 14px;
+}

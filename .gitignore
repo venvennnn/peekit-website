@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-download-states/
+.astro/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+.lighthouse/
+*.log
+.DS_Store
+.env
+.env.*

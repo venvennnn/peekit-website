@@ -1,0 +1,69 @@
+.btn {
+  --e: var(--blue-d);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 0 24px 2px;
+  border-radius: 17px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 750;
+  font-size: 16px;
+  box-shadow: 0 4px 0 var(--e);
+  transition:
+    transform 0.16s cubic-bezier(0.3, 1.6, 0.5, 1),
+    box-shadow 0.16s cubic-bezier(0.3, 1.6, 0.5, 1);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--e);
+  transition-duration: 0.04s;
+}
+.btn.y {
+  --e: var(--yellow-d);
+  background: var(--yellow);
+  color: var(--ink);
+}
+.btn.w {
+  --e: #cfd7ee;
+  background: #fff;
+  color: var(--ink);
+  box-shadow:
+    0 0 0 2px #cfd7ee inset,
+    0 4px 0 var(--e);
+}
+.btn.w:active {
+  box-shadow:
+    0 0 0 2px #cfd7ee inset,
+    0 0 0 var(--e);
+}
+.btn.o {
+  --e: #b9c6f5;
+  background: #fff;
+  color: var(--ink);
+}
+.tap {
+  transition:
+    transform 0.12s ease-out,
+    background-color 0.12s;
+}
+.tap:active {
+  transform: scale(0.95);
+}
+.get {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  align-items: center;
+}
+.soon {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  font-weight: 750;
+  color: var(--blue-d);
+}
