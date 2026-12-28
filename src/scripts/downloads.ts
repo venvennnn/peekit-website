@@ -85,19 +85,6 @@ export function bindDownloads() {
     });
   }
 
-  for (const node of $$("[data-price]")) {
-    node.textContent = `${peekit.price} once`;
-  }
-  for (const node of $$("[data-mail]")) {
-    if (peekit.email.includes("@")) {
-      node.setAttribute("href", `mailto:${peekit.email}`);
-      node.textContent = "Contact";
-    } else {
-      node.setAttribute("href", "/support");
-      node.textContent = `Contact: ${peekit.email}`;
-    }
-  }
-
   if (calm.matches) {
     /* reduced motion still uses the same download actions */
   }

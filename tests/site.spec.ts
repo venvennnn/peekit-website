@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const pages = ["/", "/privacy", "/terms", "/refunds", "/support"];
+const pages = ["/", "/privacy", "/terms", "/support"];
 
 async function noSidewaysScroll(page: Page) {
   const overflow = await page.evaluate(() => {
@@ -141,12 +141,12 @@ test.describe("Peekit site", () => {
     await page.locator("#price").scrollIntoViewIfNeeded();
     await page.locator("#rec button").click();
     await expect(page.locator("#rec span")).toHaveText(
-      "New one in. The oldest of the 20 just locked.",
+      "New one in. It’s free too.",
     );
     await page.locator("#rec button").focus();
     await page.keyboard.press("Enter");
     await expect(page.locator("#rec span")).toHaveText(
-      "New one in. The oldest of the 20 just locked.",
+      "New one in. It’s free too.",
     );
   });
 
@@ -171,6 +171,12 @@ test.describe("Peekit site", () => {
     await expect(page.locator(".noscript-samples")).toBeVisible();
     await page.goto("/privacy");
     await expect(page.locator("h1")).toHaveText("Privacy policy");
+    // Google Play checks this page, so nothing may be left to fill in.
+    for (const path of pages) {
+      await page.goto(path);
+      const text = await page.locator("body").innerText();
+      expect(text, path).not.toMatch(/\[[A-Z ]{4,}/);
+    }
     await context.close();
   });
 

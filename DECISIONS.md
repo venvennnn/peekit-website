@@ -3,9 +3,9 @@
 - The live site is Astro with static output. `design/` stays in the repo for reference and is excluded from deploy.
 - Download buttons are real links in the HTML so they work without JavaScript. Empty links point at `#get` and, with JavaScript, show the “isn’t out yet” message.
 - The Mac control in the hero is an `<a>` styled like the original underlined button, so it works without JavaScript.
-- Footer links follow the brief: Privacy, Terms, Refunds, Support, plus the sample note. Contact stays as well, because the design includes it.
-- `/terms`, `/refunds` and `/support` are drafts for review.
-- `[HOSTING PROVIDER]` is left in brackets on the privacy page, as in the design.
+- Footer links follow the brief: Privacy, Terms, Support, plus the sample note. Contact stays as well, because the design includes it.
+- `/terms` and `/support` are drafts for review.
+- Peekit became free on 28 December 2026, so the price, the unlock and the refunds page are gone.
 - Sample drawings are served as SVG files from `/art/` so the page can show them without JavaScript and without blocking the first screen.
 - Playwright checks the default empty-link build. Extra download-button states are covered by building with environment overrides in the same test file.
 - The download bar hides on computers as well as phones while a found moment is open.

@@ -1,16 +1,14 @@
 export const site = {
-  url: "", // full address, such as https://example.com
+  url: "https://peekit-website.vercel.app", // full address, such as https://example.com
   links: {
     play: "", // Google Play page
     playTest: "", // closed-test link or sign-up form
     windows: "",
     mac: "",
   },
-  price: "[YOUR PRICE]",
-  email: "[YOUR EMAIL]",
-  developer: "[YOUR LEGAL OR DEVELOPER NAME]",
-  paymentProvider: "[PAYMENT PROVIDER]",
-  updated: "[DATE]",
+  email: "", // shown on the legal pages. Empty: they point to the email on Google Play
+  developer: "", // the developer name shown on Google Play
+  updated: "28 December 2026",
 };
 
 export type DownloadKind = "windows" | "mac" | "play";
@@ -56,13 +54,8 @@ export function resolvedSite() {
       windows: envOverride("PEEKIT_WINDOWS", site.links.windows),
       mac: envOverride("PEEKIT_MAC", site.links.mac),
     },
-    price: envOverride("PEEKIT_PRICE", site.price),
     email: envOverride("PEEKIT_EMAIL", site.email),
     developer: envOverride("PEEKIT_DEVELOPER", site.developer),
-    paymentProvider: envOverride(
-      "PEEKIT_PAYMENT_PROVIDER",
-      site.paymentProvider,
-    ),
     updated: envOverride("PEEKIT_UPDATED", site.updated),
   };
 }

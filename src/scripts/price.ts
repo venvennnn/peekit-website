@@ -1,4 +1,4 @@
-import { $, calm, ico, seen } from "./dom";
+import { $, calm, seen } from "./dom";
 import { artImg } from "./samples";
 import { Spring } from "./spring";
 
@@ -23,7 +23,7 @@ export function bindPrice() {
 
   function tile() {
     const el = document.createElement("i");
-    el.innerHTML = `${artImg(ARTS[made++ % ARTS.length] || "pasta")}<span class="lk">${ico("lock")}</span>`;
+    el.innerHTML = `${artImg(ARTS[made++ % ARTS.length] || "pasta")}`;
     rollEl.append(el);
     const item = { el, x: 0 } as Tile;
     item.X = new Spring(
@@ -59,7 +59,6 @@ export function bindPrice() {
     tiles.forEach((item, index) => {
       const x = index * overlap;
       item.el.style.zIndex = String(60 - index);
-      item.el.classList.toggle("old", index >= 20);
       if (instant) item.X.set(x);
       else item.X.to(x, { wait: index * 0.012 });
     });
@@ -90,7 +89,7 @@ export function bindPrice() {
     next.P.to(1, { wait: 0.1 });
     if (tiles.length > 24) tiles.pop()?.el.remove();
     rolls();
-    status.textContent = "New one in. The oldest of the 20 just locked.";
+    status.textContent = "New one in. It’s free too.";
   });
   rolls(true);
   return { rolls };

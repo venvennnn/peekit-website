@@ -1,5 +1,7 @@
 ---
 import Legal from "../layouts/Legal.astro";
+import Contact from "../components/Contact.astro";
+import Maker from "../components/Maker.astro";
 import { resolvedSite } from "../config";
 
 const current = resolvedSite();
@@ -7,7 +9,7 @@ const current = resolvedSite();
 
 <Legal
   title="Terms – Peekit"
-  description="The licence for Peekit, including the free tier and the one-time unlock."
+  description="The licence for Peekit, a free app."
   path="/terms"
   heading="Terms"
   lead="Plain rules for using Peekit on Android, Windows and Mac."
@@ -15,23 +17,17 @@ const current = resolvedSite();
 >
   <p>
     These terms cover the Peekit app and this website. Peekit is made by
-    {current.developer}. Last updated: {current.updated}.
+    <Maker />. Last updated: {current.updated}.
   </p>
   <h2>The licence</h2>
   <p>
     Peekit is licensed, not sold. You may install it on devices you own or
     control, for your own videos, photos, screenshots and screen recordings.
   </p>
-  <h2>What is free</h2>
+  <h2>Price</h2>
   <p>
-    Every photo and screenshot is free. So are your 20 latest videos, and every
-    feature. You can keep using that free tier for as long as you like.
-  </p>
-  <h2>The one-time unlock</h2>
-  <p>
-    One payment of {current.price} unlocks every video you have, however old.
-    There is no subscription. Android and computer versions are unlocked
-    separately.
+    Peekit is free: every photo, every video and every feature. There is nothing
+    to buy and no subscription.
   </p>
   <h2>Your files</h2>
   <p>
@@ -44,5 +40,7 @@ const current = resolvedSite();
     it. Do not use it to break the law.
   </p>
   <h2>Contact</h2>
-  <p>Questions about these terms: {current.email}.</p>
+  <p>
+    Questions about these terms? <Contact />
+  </p>
 </Legal>

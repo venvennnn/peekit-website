@@ -1,0 +1,15 @@
+---
+import { resolvedSite } from "../config";
+
+const { email } = resolvedSite();
+---
+
+{email ? (
+  <Fragment>
+    Write to <a href={`mailto:${email}`}>{email}</a>.
+  </Fragment>
+) : (
+  <Fragment>
+    Use the developer email under “App support” on Peekit’s Google Play page.
+  </Fragment>
+)}

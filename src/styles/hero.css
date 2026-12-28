@@ -27,8 +27,8 @@ nav {
   text-decoration: none;
   color: inherit;
 }
-.mark svg {
-  width: 30px;
+.mark img {
+  width: 34px;
   height: 34px;
 }
 nav a:not(.mark):not(.btn) {

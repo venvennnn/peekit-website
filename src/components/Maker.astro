@@ -1,0 +1,7 @@
+---
+import { resolvedSite } from "../config";
+
+const { developer } = resolvedSite();
+---
+
+{developer || "the developer named on Peekit’s Google Play page"}
