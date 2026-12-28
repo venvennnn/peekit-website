@@ -39,7 +39,7 @@ const samples = [
         <a href="#try">Try it</a>
         <a href="#ride">How it works</a>
         <a href="#private">Privacy</a>
-        <a href="#price">Price</a>
+        <a href="#price">Free</a>
         <a class="btn y" href="#get">
           Get Peekit
         </a>
@@ -67,7 +67,7 @@ const samples = [
         <DownloadButton kind="play" variant="o" />
       </div>
       <p class="note">
-        Free for every photo and your 20 latest videos.
+        Free, for every photo and every video.
         <DownloadButton kind="mac" plain />
       </p>
     </div>
@@ -309,31 +309,28 @@ const samples = [
         <h2>
           Every photo is free.
           <br />
-          So are your 20 latest videos.
+          So is every video.
         </h2>
         <div id="roll" aria-hidden="true"></div>
         <div id="rec">
           <button class="btn" type="button">
             Record a new video
           </button>
-          <span role="status">
-            The newest 20 stay searchable. Older ones wait, locked.
-          </span>
+          <span role="status">New ones become searchable too.</span>
         </div>
         <div id="plans">
           <div>
-            <h3>Free</h3>
+            <h3>Ready quickly</h3>
             <p>
-              All your photos and screenshots, your 20 latest videos, and every
-              feature. For as long as you like.
+              Peekit starts with your latest 250 photos and 50 videos, so you
+              can search soon after you install it.
             </p>
           </div>
           <div>
-            <h3 data-price>{current.price} once</h3>
+            <h3>Then everything</h3>
             <p>
-              One payment unlocks every video you have, however old. No
-              subscription. Android and computer versions are unlocked
-              separately.
+              One tap adds the rest of your library. It takes longer, and Peekit
+              tells you how long. No payment, no ads and no account.
             </p>
           </div>
         </div>
@@ -353,10 +350,10 @@ const samples = [
               </svg>
             </summary>
             <p>
-              No. Peekit does all its listening and reading on your device. On
-              Android, payment goes through Google Play. On a computer, Peekit
-              goes online only to check your licence key when you unlock it or
-              move it to another computer.
+              No. Peekit does all its listening and reading on your device.
+              Google’s text reader, which is built into the app, may send Google
+              technical details such as your phone model. The{" "}
+              <a href="/privacy">privacy policy</a> lists them.
             </p>
           </details>
           <details>
@@ -452,16 +449,8 @@ const samples = [
       </span>
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
-      <a href="/refunds">Refunds</a>
       <a href="/support">Support</a>
-      <a
-        data-mail
-        href={
-          current.email.includes("@") ? `mailto:${current.email}` : "/support"
-        }
-      >
-        {current.email.includes("@") ? "Contact" : `Contact: ${current.email}`}
-      </a>
+      {current.email && <a href={`mailto:${current.email}`}>Contact</a>}
     </div>
   </footer>
   <script>

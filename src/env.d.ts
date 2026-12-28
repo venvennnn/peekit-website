@@ -8,9 +8,7 @@ declare const __PEEKIT__: {
     windows: string;
     mac: string;
   };
-  price: string;
   email: string;
   developer: string;
-  paymentProvider: string;
   updated: string;
 };

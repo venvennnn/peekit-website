@@ -1,8 +1,6 @@
 ---
 import Legal from "../layouts/Legal.astro";
-import { resolvedSite } from "../config";
-
-const current = resolvedSite();
+import Contact from "../components/Contact.astro";
 ---
 
 <Legal
@@ -14,24 +12,19 @@ const current = resolvedSite();
   draft
 >
   <p>
-    Email:{" "}
-    {current.email.includes("@") ? (
-      <a href={`mailto:${current.email}`}>{current.email}</a>
-    ) : (
-      current.email
-    )}
+    Need help? <Contact />
   </p>
   <h2>Do my videos and photos leave my device?</h2>
   <p>
     No. Peekit listens and reads on your device. There is no account, no ads and
-    no tracking. Computer versions go online only to check a licence key when it
-    is unlocked or moved.
+    no tracking. See the <a href="/privacy">privacy policy</a> for the technical
+    information that Google’s text reader may send.
   </p>
-  <h2>What is free?</h2>
+  <h2>Is it really free?</h2>
   <p>
-    Every photo and screenshot, your 20 latest videos, and every feature. One
-    payment unlocks every video. Android and computer versions are unlocked
-    separately.
+    Yes. Every photo, every video and every feature. Peekit starts with your
+    latest 250 photos and 50 videos so it is ready quickly. Tap “Add everything”
+    in Library to include the rest, and it tells you how long that takes.
   </p>
   <h2>Which languages does it understand?</h2>
   <p>

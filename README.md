@@ -4,20 +4,18 @@ This is the public website for Peekit, the app that searches inside videos and p
 
 ## Change the settings
 
-Open `src/config.ts`. That file holds the site address, download links, price, email, developer name, payment provider and the “last updated” date.
+Open `src/config.ts`. That file holds the site address, download links, email, developer name and the “last updated” date.
 
-| Setting           | What to put there                                           |
-| ----------------- | ----------------------------------------------------------- |
-| `url`             | The full site address, such as `https://example.com`        |
-| `links.play`      | The Google Play page, once the app is live                  |
-| `links.playTest`  | The closed-test link or sign-up form, while you are testing |
-| `links.windows`   | The Windows download or Microsoft Store page                |
-| `links.mac`       | The Mac download                                            |
-| `price`           | The one-time unlock price                                   |
-| `email`           | The support email                                           |
-| `developer`       | Your legal or developer name                                |
-| `paymentProvider` | The computer payment provider                               |
-| `updated`         | The date on the legal pages                                 |
+| Setting          | What to put there                                           |
+| ---------------- | ----------------------------------------------------------- |
+| `url`            | The full site address, such as `https://example.com`        |
+| `links.play`     | The Google Play page, once the app is live                  |
+| `links.playTest` | The closed-test link or sign-up form, while you are testing |
+| `links.windows`  | The Windows download or Microsoft Store page                |
+| `links.mac`      | The Mac download                                            |
+| `email`          | The support email                                           |
+| `developer`      | Your legal or developer name                                |
+| `updated`        | The date on the legal pages                                 |
 
 While a download link is empty, the button still shows. Clicking it says that version isn’t out yet.
 
@@ -25,7 +23,7 @@ If `play` is empty and `playTest` is filled in, the Google Play button becomes �
 
 For Google Play, keep the plain button until the app is live. The devices section has a marked place for Google’s official badge. Do not draw or imitate that badge.
 
-The refunds draft still uses `[REFUND PERIOD]`. The privacy page still uses `[HOSTING PROVIDER]` and a `[CHECK BEFORE LAUNCH: …]` note.
+If `email` or `developer` is empty, the legal pages point to Peekit’s Google Play page instead. The Play listing links to `/privacy`, so keep that address working.
 
 ## Run the site
 
@@ -62,5 +60,4 @@ npm run lint
 - `/` home
 - `/privacy` privacy policy
 - `/terms` draft terms
-- `/refunds` draft refunds
 - `/support` draft support
